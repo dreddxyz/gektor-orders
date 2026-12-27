@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="pvc" x2="0" y2="1">
+      <stop offset="0" stop-color="#cc5729"/>
+      <stop offset="0.09" stop-color="#f58949"/>
+      <stop offset="0.23" stop-color="#ffc386"/>
+      <stop offset="0.31" stop-color="#ffa461"/>
+      <stop offset="0.45" stop-color="#f47b3a"/>
+      <stop offset="0.68" stop-color="#dc5122"/>
+      <stop offset="0.88" stop-color="#a63217"/>
+      <stop offset="0.97" stop-color="#812710"/>
+      <stop offset="1" stop-color="#b64419"/>
+    </linearGradient>
+    <linearGradient id="lip" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#ffb579"/>
+      <stop offset="0.38" stop-color="#f88243"/>
+      <stop offset="0.72" stop-color="#e25724"/>
+      <stop offset="1" stop-color="#a63715"/>
+    </linearGradient>
+    <radialGradient id="shade"><stop stop-color="#4f3027" stop-opacity=".26"/><stop offset="1" stop-color="#4f3027" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="61" cy="94" rx="42" ry="11" fill="url(#shade)" transform="rotate(-11 61 94)"/>
+  <g transform="translate(42 69) rotate(-25) scale(1.8)">
+    <path d="M0 -16.7h21a7 16.7 0 0 1 0 33.4h-21Z" fill="url(#pvc)"/>
+    <path d="M0 -19h6a9 19 0 0 1 0 38h-6Z" fill="url(#pvc)"/>
+    <ellipse cx="0" cy="0" rx="9" ry="19" fill="url(#lip)" stroke="#b04019" stroke-width=".6"/>
+    <ellipse cx="-0.3" cy="0" rx="7.7" ry="16.55" fill="#af3916"/>
+    <ellipse cx="-0.7" cy="0" rx="7.5" ry="16.3" fill="url(#lip)"/>
+    <ellipse cx="-0.8" cy="0" rx="4.7" ry="11.1" fill="none" stroke="#ffc28e" stroke-width=".55" opacity=".8"/>
+  </g>
+</svg>
