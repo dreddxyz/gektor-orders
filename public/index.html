@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Заявка покупателя · Гектор</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand"><img src="/mark.svg" alt="" width="34" height="36">Гектор</div>
+      <span class="division">Кабинет покупателя</span>
+      <button id="payer-open" class="payer-open" aria-haspopup="dialog" disabled>
+        <span class="company-icon" data-icon="building"></span>
+        <span id="company">Реквизиты покупателя</span><span data-icon="down"></span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="loading" role="status">Загружаем заявку…</div>
+    <noscript>Для просмотра заявки включите JavaScript и обновите страницу.</noscript>
+    <div id="app" hidden>
+      <div class="page-title">
+        <h1>Заявка <span id="number"></span></h1>
+        <button id="copy" aria-label="Скопировать номер заявки" title="Скопировать номер заявки" data-icon="copy"></button>
+        <button id="demo-open" class="outline" aria-haspopup="dialog">
+          <span data-icon="sliders"></span><span>Сценарии<span class="wide"> демо</span></span><span data-icon="down"></span>
+        </button>
+      </div>
+      <div class="overview">
+        <section class="panel progress" aria-labelledby="status-title">
+          <img class="parcel" src="/parcel.svg" alt="" width="310" height="204">
+          <div class="status-text" aria-live="polite">
+            <h2 id="status-title"></h2>
+            <p id="status-message"></p>
+          </div>
+          <button id="pending-shortcut" class="text-action">Показать позицию<span data-icon="arrow"></span></button>
+          <button id="approve" class="primary" hidden>Согласовать 9 позиций<span data-icon="check"></span></button>
+          <ol id="steps" aria-label="Обработка заявки"></ol>
+        </section>
+        <section class="panel bill" aria-labelledby="invoice-title">
+          <div class="bill-line"><h2 id="invoice-title">Сумма по счёту</h2><span id="payment"></span></div>
+          <strong id="total"></strong>
+          <p id="bill-caption"></p>
+          <a id="invoice" class="primary" href="/materials/invoice-demo.pdf" download="invoice-demo.pdf">
+            <span data-icon="download"></span>Скачать счёт<span class="pdf">PDF</span>
+          </a>
+          <span id="no-invoice" hidden>Счёт появится после подбора</span>
+        </section>
+      </div>
+      <section id="products" class="panel products" aria-labelledby="goods-title">
+        <div class="toolbar">
+          <h2 id="goods-title">Состав заявки</h2>
+          <div id="filters" role="group" aria-label="Отбор по статусу"></div>
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Поиск по товарам" aria-label="Поиск по названию или артикулу" autocomplete="off"></label>
+        </div>
+        <p id="found" class="assist" role="status"></p>
+        <table aria-label="Сравнение заявки с предложениями поставщиков">
+          <thead><tr>
+            <th scope="col">Ваша заявка</th>
+            <th scope="col">Предложение поставщика</th>
+            <th scope="col">Кол-во</th>
+            <th scope="col">Цена за шт.</th>
+            <th scope="col">Сумма</th>
+            <th scope="col">Отгрузка <span>после оплаты</span></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" hidden><span data-icon="search"></span><h3>Ничего не нашли</h3><p>Попробуйте другое название или артикул.</p><button class="outline" id="reset">Сбросить фильтры</button></div>
+        <div class="summary"><span id="sum-label"></span><strong id="sum-value"></strong></div>
+      </section>
+      <section class="panel payer-summary">
+        <div><h2>Покупатель и плательщик</h2><p id="payer-summary"></p></div>
+        <button id="more" class="outline" aria-haspopup="dialog"><span data-icon="building"></span>Все реквизиты</button>
+      </section>
+      <footer><span data-icon="info"></span>Учебная заявка. Реквизиты вымышлены, счёт не предназначен для оплаты.</footer>
+    </div>
+  </main>
+  <dialog id="payer" aria-labelledby="payer-title">
+    <div class="dialog-head"><h2 id="payer-title">Реквизиты покупателя</h2><button aria-label="Закрыть" data-close data-icon="close"></button></div>
+    <dl id="details"></dl><p>Покупатель и плательщик совпадают. Данные учебные.</p>
+  </dialog>
+  <dialog id="demo" aria-labelledby="demo-title">
+    <div class="dialog-head"><h2 id="demo-title">Сценарии демо</h2><button aria-label="Закрыть" data-close data-icon="close"></button></div>
+    <p>Посмотрите, как меняется заявка. Это учебные данные, действия никуда не отправляются.</p>
+    <div id="scenarios"></div>
+  </dialog>
+  <dialog id="item" aria-labelledby="item-title">
+    <div class="dialog-head"><h2 id="item-title">Карточка позиции</h2><button aria-label="Закрыть" data-close data-icon="close"></button></div>
+    <div id="item-body"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
